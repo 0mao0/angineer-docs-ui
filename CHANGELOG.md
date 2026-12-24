@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.5
+
+- feat: `PDF_Viewer` 标题栏新增 `titlePrefix`、`titlePrefixTone`（`neutral` / `info` / `success` / `warning` / `danger`）及 `#title-prefix` 插槽，可同时显示语义徽标与文件名；长文件名省略并为工具栏保留空间，默认行为兼容
+- feat: 悬停提示拆分 `hoverText`（展示全文）与 `matchText`（仅强调命中关键词），新增 `highlightHoverEmphasis: 'keyword' | 'none'`；`excerpt` 标记弃用，不再隐式充当命中词
+- feat: 新增提示框、命中词、高亮框 active / hover 与标题徽标的 `--dp-*` 公开主题变量，亮暗主题自动适配并通过小字号 AA 对比度校验
+- fix: PDF 预览副本加载前先探测并按 `web=1` 解析，快速切换文档时丢弃过期探测结果；引用定位页码改以 citation 自带 `page_idx` 驱动，修正跳转错一页
+
 ## 0.3.4
 
 - perf: 树形/知识图谱页签套 `KeepAlive`——切走缓存实例、切回复用，修「加载完了来回切还是慢」（数据已在内存，慢的是每次销毁重建：1896 节点建树 + 图渲染，实测切回从秒级降到 1-2ms）；换文档仍由组件自带的 `[libraryId, docId]` watch 重新拉快照，数据不会陈旧
