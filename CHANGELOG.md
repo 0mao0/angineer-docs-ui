@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.6
+
+- feat: 规范表格支持单元格级点击高亮。新增公开的 `buildNodeTableCellHighlights`、`getPositionedTableCells`、`getTableCellId`、`isTableCellHighlight`、`normalizeTableCellRect` 及 `TableCellHighlight` 类型；直接使用底层 `PDF_Viewer` 的宿主可以从包根导入这些 helper，自行组装 `highlights` 并通过 `@select-highlight` / `@hover-highlight` 消费稳定的格 ID
+- feat: `PDFParsedWorkspace` / `PDFParsedViewerCombo` 完整工作区自动接入规范表格：规范 `table_cells` 带真实坐标时，点击/键盘选择树内单元格只高亮 PDF 对应格，点击 PDF 单元格时树自动滚动到同一格并回亮；无坐标或估算坐标保持文字只读，暗色主题同步适配
+- fix: 加固单元格高亮点击锁与定位：鼠标移出不会清掉点击选中的格，PDF 视口在缩放/布局重算后仍会把当前单元格保持在可视区
+
 ## 0.3.5
 
 - feat: `PDF_Viewer` 标题栏新增 `titlePrefix`、`titlePrefixTone`（`neutral` / `info` / `success` / `warning` / `danger`）及 `#title-prefix` 插槽，可同时显示语义徽标与文件名；长文件名省略并为工具栏保留空间，默认行为兼容
