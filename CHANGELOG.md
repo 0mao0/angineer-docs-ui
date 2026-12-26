@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.8
+
+- feat: 接入 `angineer-docs-core@0.2.0` 的转曲表格真实矢量格：`table_cells_source=vector` 且带合法 `bbox` 的规范单元格也参与点击、键盘选择与 PDF 对应格高亮；仍只认真实坐标，`estimated` / 未定位 / 空框保持文字只读
+- feat: `DocBlockNode.table_cells` 同步 `position_status`、`position_status_reason` 等未定位字段，并补充节点级未定位数量、原因、物理行对齐前缀与可见逻辑行数类型；配套 README 更新为 `angineer-docs-core >= 0.2.0`
+
 ## 0.3.7
 
 - fix: 修复 `PDF_Viewer` 虚拟分页在容器缩放、侧栏开合及连续缩放时的高度与间距失步：`MIN_PAGE_HEIGHT` 仅用于未测量页的初始估算，已测量的页高按当前缩放比例同步，虚拟总高与页起点取自同一份布局快照；丢弃过期异步测量与渲染比例，保留当前页、引用定位和高亮框位置
