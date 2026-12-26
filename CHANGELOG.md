@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.7
+
+- fix: 修复 `PDF_Viewer` 虚拟分页在容器缩放、侧栏开合及连续缩放时的高度与间距失步：`MIN_PAGE_HEIGHT` 仅用于未测量页的初始估算，已测量的页高按当前缩放比例同步，虚拟总高与页起点取自同一份布局快照；丢弃过期异步测量与渲染比例，保留当前页、引用定位和高亮框位置
+
 ## 0.3.6
 
 - feat: 规范表格支持单元格级点击高亮。新增公开的 `buildNodeTableCellHighlights`、`getPositionedTableCells`、`getTableCellId`、`isTableCellHighlight`、`normalizeTableCellRect` 及 `TableCellHighlight` 类型；直接使用底层 `PDF_Viewer` 的宿主可以从包根导入这些 helper，自行组装 `highlights` 并通过 `@select-highlight` / `@hover-highlight` 消费稳定的格 ID
